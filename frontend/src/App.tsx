@@ -1,7 +1,7 @@
-import { MainLayout } from "./components/Layout/MainLayout";
+import { PrototypeExperience } from "./prototype/PrototypeExperience";
 
 function App() {
-  return <MainLayout />;
+  return <PrototypeExperience />;
 }
 
 export default App;

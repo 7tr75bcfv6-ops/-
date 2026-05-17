@@ -1,0 +1,98 @@
+name: zhishoutong
+
+services:
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: zhishoutong-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./certs:/etc/nginx/certs:ro
+    depends_on:
+      frontend:
+        condition: service_healthy
+      backend:
+        condition: service_healthy
+    networks:
+      - zhishoutong
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+      args:
+        NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmmirror.com}
+        VITE_API_BASE_URL: ""
+    container_name: zhishoutong-frontend
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-3001}:3000"
+    expose:
+      - "3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - zhishoutong
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: zhishoutong-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: production
+      DEBUG: "false"
+      DATABASE_URL: sqlite:///./data/zhishoutong.db
+      UPLOAD_DIR: ./data/uploads
+      REDIS_URL: redis://redis:6379/0
+      CORS_ORIGINS: http://localhost,http://127.0.0.1,http://localhost:3000,http://127.0.0.1:3000
+      SEED_DEMO_DATA: "true"
+      DASHSCOPE_API_KEY: ${DASHSCOPE_API_KEY:-}
+      DASHSCOPE_MODEL: ${DASHSCOPE_MODEL:-qwen-turbo}
+      DASHSCOPE_BASE_URL: ${DASHSCOPE_BASE_URL:-https://dashscope.aliyuncs.com/compatible-mode/v1}
+      XUNFEI_APP_ID: ${XUNFEI_APP_ID:-}
+      XUNFEI_API_KEY: ${XUNFEI_API_KEY:-}
+      XUNFEI_API_SECRET: ${XUNFEI_API_SECRET:-}
+      PINECONE_API_KEY: ${PINECONE_API_KEY:-}
+      PINECONE_ENVIRONMENT: ${PINECONE_ENVIRONMENT:-}
+      PINECONE_INDEX: ${PINECONE_INDEX:-zhishoutong}
+      PINECONE_NAMESPACE: ${PINECONE_NAMESPACE:-default}
+    volumes:
+      - sqlite-data:/app/data
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - zhishoutong
+
+  redis:
+    image: redis:7-alpine
+    container_name: zhishoutong-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    networks:
+      - zhishoutong
+
+networks:
+  zhishoutong:
+    driver: bridge
+
+volumes:
+  redis-data:
+  sqlite-data:

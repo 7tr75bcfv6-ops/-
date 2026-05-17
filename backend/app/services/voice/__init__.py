@@ -1,0 +1,41 @@
+from .audio_utils import (
+    AudioFormatError,
+    AudioInfo,
+    XunFeiAPIError,
+    base64_to_bytes,
+    chunk_bytes,
+    convert_with_ffmpeg,
+    ensure_pcm16k_mono,
+    generate_xunfei_auth_url,
+    normalize_pcm_volume,
+    pcm_to_base64,
+    pcm_to_wav,
+    read_wav_info,
+    resample_pcm,
+    save_audio_file,
+    wav_to_pcm,
+)
+from .xunfei_asr import ASRResult, XunFeiASR
+from .xunfei_tts import TTSChunk, XunFeiTTS
+
+__all__ = [
+    "ASRResult",
+    "AudioFormatError",
+    "AudioInfo",
+    "TTSChunk",
+    "XunFeiAPIError",
+    "XunFeiASR",
+    "XunFeiTTS",
+    "base64_to_bytes",
+    "chunk_bytes",
+    "convert_with_ffmpeg",
+    "ensure_pcm16k_mono",
+    "generate_xunfei_auth_url",
+    "normalize_pcm_volume",
+    "pcm_to_base64",
+    "pcm_to_wav",
+    "read_wav_info",
+    "resample_pcm",
+    "save_audio_file",
+    "wav_to_pcm",
+]

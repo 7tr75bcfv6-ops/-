@@ -1,7 +1,8 @@
-import { MainLayout } from "./components/Layout/MainLayout";
+import SaasApp from "./SaasApp";
+import "./saas.css";
 
 function App() {
-  return <MainLayout />;
+  return <SaasApp />;
 }
 
 export default App;

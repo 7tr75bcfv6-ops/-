@@ -161,6 +161,7 @@ class MeetingNotesGenerator:
             return
 
         report = AnalyticsReport(
+            tenant_id=visit_session.tenant_id,
             session_id=notes.session_id,
             customer_id=visit_session.customer_id,
             report_type="meeting_notes",

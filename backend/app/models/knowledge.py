@@ -13,6 +13,7 @@ class Knowledge(Base):
 
     __tablename__ = "knowledge"
 
+    tenant_id: Mapped[str] = mapped_column(String(36), default="default-tenant", index=True, nullable=False)
     title: Mapped[str] = mapped_column(String(160), index=True, nullable=False)
     content: Mapped[str] = mapped_column(Text, nullable=False)
     category: Mapped[Optional[str]] = mapped_column(String(80), index=True, nullable=True)
@@ -77,4 +78,3 @@ class KnowledgeUploadResponse(BaseModel):
     title: str
     chunks: int
     status: str
-

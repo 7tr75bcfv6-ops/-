@@ -17,6 +17,7 @@ class Chat(Base):
 
     __tablename__ = "chats"
 
+    tenant_id: Mapped[str] = mapped_column(String(36), default="default-tenant", index=True, nullable=False)
     session_id: Mapped[str] = mapped_column(String(36), ForeignKey("sessions.id"), index=True, nullable=False)
     customer_id: Mapped[str] = mapped_column(String(36), ForeignKey("customers.id"), index=True, nullable=False)
     role: Mapped[str] = mapped_column(String(24), index=True, nullable=False)
@@ -39,6 +40,7 @@ class ChatRequest(BaseModel):
     question: str = Field(min_length=1, max_length=2000)
     session_id: str = Field(default="default", max_length=80)
     customer_id: Optional[str] = Field(default=None, max_length=80)
+    tenant_id: Optional[str] = Field(default=None, max_length=80)
     stream: bool = False
 
 
@@ -57,6 +59,7 @@ class ChatResponse(BaseModel):
 
 class ChatMessageRead(ORMModel, BaseModel):
     id: str
+    tenant_id: str = "default-tenant"
     session_id: str
     role: str
     content: str

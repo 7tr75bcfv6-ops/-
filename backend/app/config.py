@@ -20,8 +20,15 @@ class Settings(BaseSettings):
     DEBUG: bool = True
     LOG_LEVEL: str = "INFO"
     API_V1_PREFIX: str = "/api/v1"
-    CORS_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173"
+    CORS_ORIGINS: str = (
+        "http://localhost:5173,http://127.0.0.1:5173,"
+        "http://localhost:5174,http://127.0.0.1:5174,"
+        "http://localhost:5181,http://127.0.0.1:5181,"
+        "http://localhost:5182,http://127.0.0.1:5182"
+    )
     SEED_DEMO_DATA: bool = True
+    JWT_SECRET: str = "dev-only-change-me"
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = Field(default=60 * 24 * 7, ge=10)
 
     # LLM配置：通义千问 / DashScope
     DASHSCOPE_API_KEY: str = ""
@@ -50,6 +57,14 @@ class Settings(BaseSettings):
     UPLOAD_DIR: str = "./data/uploads"
     MEDIA_DIR: str = "./data/media"
     MEDIA_URL_PREFIX: str = "/media"
+    DB_BACKUP_DIR: str = "./data/backups"
+
+    # 支付 / WebRTC
+    ALIPAY_APP_ID: str = ""
+    ALIPAY_GATEWAY_URL: str = "https://openapi-sandbox.dl.alipaydev.com/gateway.do"
+    ALIPAY_RETURN_URL: str = ""
+    ALIPAY_NOTIFY_URL: str = ""
+    WEBRTC_ICE_SERVERS: str = '[{"urls":"stun:stun.l.google.com:19302"}]'
 
     # RAG / Chat
     MAX_HISTORY_MESSAGES: int = Field(default=50, ge=1, le=500)
@@ -70,6 +85,12 @@ class Settings(BaseSettings):
     @property
     def media_path(self) -> Path:
         path = Path(self.MEDIA_DIR)
+        path.mkdir(parents=True, exist_ok=True)
+        return path
+
+    @property
+    def backup_path(self) -> Path:
+        path = Path(self.DB_BACKUP_DIR)
         path.mkdir(parents=True, exist_ok=True)
         return path
 

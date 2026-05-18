@@ -21,13 +21,13 @@ class RetrieverService:
         self.embedding_service = embedding_service
         self.vector_store = vector_store
 
-    async def search(self, query: str, k: int = 5) -> List[KnowledgeSearchResult]:
-        vector_results = await self._vector_search(query, k)
+    async def search(self, query: str, k: int = 5, tenant_id: Optional[str] = None) -> List[KnowledgeSearchResult]:
+        vector_results = await self._vector_search(query, k, tenant_id=tenant_id)
         if vector_results:
             return vector_results
-        return self.local_search(query, k)
+        return self.local_search(query, k, tenant_id=tenant_id)
 
-    async def _vector_search(self, query: str, k: int) -> List[KnowledgeSearchResult]:
+    async def _vector_search(self, query: str, k: int, tenant_id: Optional[str] = None) -> List[KnowledgeSearchResult]:
         if not self.vector_store.enabled:
             return []
 
@@ -41,10 +41,11 @@ class RetrieverService:
                 score=float(match.get("score") or 0),
             )
             for match in matches
-            if match.get("content") or match.get("metadata")
+            if (match.get("content") or match.get("metadata"))
+            and (tenant_id is None or str(match["metadata"].get("tenant_id") or "default-tenant") == tenant_id)
         ]
 
-    def local_search(self, query: str, k: int = 5) -> List[KnowledgeSearchResult]:
+    def local_search(self, query: str, k: int = 5, tenant_id: Optional[str] = None) -> List[KnowledgeSearchResult]:
         keywords = self._keywords(query)
         if not keywords:
             return []
@@ -61,6 +62,8 @@ class RetrieverService:
             )
             .limit(k)
         )
+        if tenant_id:
+            stmt = stmt.where(Knowledge.tenant_id == tenant_id)
         rows = self.db.execute(stmt).all()
         return [
             KnowledgeSearchResult(

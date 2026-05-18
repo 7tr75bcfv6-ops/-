@@ -1,0 +1,1276 @@
+:root {
+  --brand-blue: #4a90d9;
+  --brand-blue-deep: #2478f2;
+  --tech-cyan: #00b8d4;
+  --accent-purple: #7c4dff;
+  --ink: #1a1a2e;
+  --muted: #5c6b7a;
+  --soft: #8b9cb3;
+  --line: #d7e5f7;
+  --panel: #ffffff;
+  --subtle: #f5f7fa;
+  --hover: #e8f0fe;
+  --success: #00c853;
+  --warning: #ffb300;
+  --danger: #ff5252;
+  color: var(--ink);
+  background: var(--subtle);
+}
+
+body {
+  background: #f5f7fa;
+  color: var(--ink);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.zst-select {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  min-height: 42px;
+  padding: 0 12px;
+}
+
+.zst-app,
+.zst-auth-page {
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(238, 247, 255, 0.92)),
+    #f5f7fa;
+}
+
+.zst-topbar {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid rgba(74, 144, 217, 0.18);
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(220px, 1fr) auto minmax(220px, 1fr);
+  min-height: 72px;
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(16px);
+}
+
+.zst-brand,
+.zst-userbar,
+.zst-mainnav,
+.zst-actions,
+.zst-toolbar,
+.zst-card-head,
+.zst-kicker,
+.zst-upload,
+.zst-ppt-controls,
+.zst-chat-input,
+.zst-support-note {
+  align-items: center;
+  display: flex;
+}
+
+.zst-brand {
+  gap: 12px;
+  min-width: 0;
+}
+
+.zst-brand strong {
+  display: block;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.zst-brand span:not(.zst-logo) {
+  color: var(--muted);
+  display: block;
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.zst-logo {
+  background: linear-gradient(135deg, var(--brand-blue), var(--tech-cyan));
+  border-radius: 12px;
+  color: #fff;
+  display: grid;
+  height: 44px;
+  place-items: center;
+  width: 44px;
+}
+
+.zst-mainnav {
+  background: #edf5ff;
+  border: 1px solid rgba(74, 144, 217, 0.16);
+  border-radius: 999px;
+  gap: 4px;
+  justify-content: center;
+  padding: 4px;
+}
+
+.zst-mainnav button,
+.zst-segmented button {
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  color: var(--muted);
+  display: inline-flex;
+  gap: 6px;
+  min-height: 38px;
+  align-items: center;
+  padding: 0 14px;
+  white-space: nowrap;
+}
+
+.zst-mainnav button.active,
+.zst-segmented button.active {
+  background: linear-gradient(135deg, var(--brand-blue-deep), var(--tech-cyan));
+  box-shadow: 0 10px 22px rgba(36, 120, 242, 0.18);
+  color: #fff;
+}
+
+.zst-userbar {
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.zst-subscription {
+  background: #effaf3;
+  border: 1px solid rgba(0, 200, 83, 0.2);
+  border-radius: 999px;
+  color: #0b8b43;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 8px 12px;
+}
+
+.zst-icon-btn,
+.zst-ghost,
+.zst-primary,
+.zst-danger,
+.zst-card-action,
+.zst-script-card button {
+  border: 0;
+  border-radius: 8px;
+  min-height: 42px;
+}
+
+.zst-icon-btn {
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  width: 42px;
+}
+
+.zst-primary {
+  align-items: center;
+  background: linear-gradient(135deg, var(--brand-blue-deep), var(--tech-cyan));
+  box-shadow: 0 12px 24px rgba(36, 120, 242, 0.2);
+  color: #fff;
+  display: inline-flex;
+  font-weight: 850;
+  gap: 8px;
+  justify-content: center;
+  padding: 0 16px;
+}
+
+.zst-ghost {
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  display: inline-flex;
+  gap: 8px;
+  justify-content: center;
+  padding: 0 14px;
+}
+
+.zst-danger {
+  align-items: center;
+  background: #fff2f2;
+  border: 1px solid rgba(255, 82, 82, 0.25);
+  color: #d43d3d;
+  display: inline-flex;
+  font-weight: 850;
+  gap: 8px;
+  justify-content: center;
+  padding: 0 14px;
+  width: 100%;
+}
+
+.zst-auth-page {
+  padding: 48px 24px;
+}
+
+.zst-auth-hero {
+  display: grid;
+  gap: 28px;
+  grid-template-columns: minmax(0, 1.1fr) minmax(360px, 460px);
+  margin: 0 auto;
+  max-width: 1180px;
+  min-height: 560px;
+}
+
+.zst-auth-copy {
+  align-content: center;
+  display: grid;
+  gap: 24px;
+}
+
+.zst-kicker {
+  color: var(--brand-blue-deep);
+  font-size: 14px;
+  font-weight: 900;
+  gap: 8px;
+}
+
+.zst-auth-copy h1 {
+  color: var(--ink);
+  font-size: 60px;
+  line-height: 1.05;
+  margin: 0;
+  max-width: 780px;
+}
+
+.zst-auth-copy p {
+  color: var(--muted);
+  font-size: 20px;
+  line-height: 1.8;
+  margin: 0;
+  max-width: 740px;
+}
+
+.zst-auth-metrics,
+.zst-plan-strip {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.zst-auth-metrics span,
+.zst-plan-strip article,
+.zst-auth-card,
+.zst-workspace,
+.zst-terminal,
+.zst-mobile-card,
+.zst-video-panel,
+.zst-room-list,
+.zst-billing-status,
+.zst-plan-grid article {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(74, 144, 217, 0.16);
+  border-radius: 8px;
+  box-shadow: 0 14px 34px rgba(32, 83, 143, 0.08);
+}
+
+.zst-auth-metrics span {
+  color: var(--muted);
+  padding: 18px;
+}
+
+.zst-auth-metrics strong {
+  color: var(--ink);
+  display: block;
+  font-size: 26px;
+}
+
+.zst-auth-card {
+  align-self: center;
+  display: grid;
+  gap: 14px;
+  padding: 24px;
+}
+
+.zst-auth-card label,
+.zst-inline-form label {
+  color: var(--muted);
+  display: grid;
+  font-size: 13px;
+  font-weight: 800;
+  gap: 8px;
+}
+
+.zst-auth-card input,
+.zst-inline-form input,
+.zst-toolbar input,
+.zst-chat-input input,
+.zst-script-card textarea {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  min-height: 44px;
+  outline: none;
+  padding: 0 12px;
+}
+
+.zst-auth-card input:focus,
+.zst-inline-form input:focus,
+.zst-toolbar input:focus,
+.zst-chat-input input:focus,
+.zst-script-card textarea:focus {
+  border-color: var(--brand-blue);
+  box-shadow: 0 0 0 3px rgba(74, 144, 217, 0.14);
+}
+
+.zst-segmented {
+  background: #eef6ff;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  padding: 4px;
+}
+
+.zst-segmented.compact {
+  display: inline-grid;
+  width: auto;
+}
+
+.zst-error {
+  background: #fff2f2;
+  border: 1px solid rgba(255, 82, 82, 0.24);
+  border-radius: 8px;
+  color: #cf3030;
+  margin: 0;
+  padding: 10px 12px;
+}
+
+.zst-auth-hint {
+  color: var(--soft);
+  font-size: 13px;
+  margin: 0;
+  text-align: center;
+}
+
+.zst-plan-strip {
+  margin: 24px auto 0;
+  max-width: 1180px;
+}
+
+.zst-plan-strip article {
+  display: grid;
+  gap: 6px;
+  padding: 18px;
+}
+
+.zst-plan-strip small,
+.zst-plan-strip span {
+  color: var(--muted);
+}
+
+.zst-workspace,
+.zst-terminal {
+  margin: 24px;
+  padding: 24px;
+}
+
+.zst-section-head,
+.zst-terminal-top {
+  align-items: flex-start;
+  display: flex;
+  gap: 18px;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.zst-section-head h2,
+.zst-terminal-top h2 {
+  font-size: 34px;
+  line-height: 1.1;
+  margin: 8px 0;
+}
+
+.zst-section-head p,
+.zst-terminal-top p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.zst-actions {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.zst-toolbar {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding: 10px 14px;
+}
+
+.zst-toolbar input {
+  border: 0;
+  flex: 1;
+  min-width: 0;
+}
+
+.zst-toolbar span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.zst-inline-form {
+  background: #f8fbff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 18px;
+  padding: 16px;
+}
+
+.zst-inline-form .wide {
+  grid-column: span 2;
+}
+
+.zst-customer-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.zst-customer-grid article {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 10px 28px rgba(32, 83, 143, 0.07);
+  cursor: pointer;
+  display: grid;
+  gap: 14px;
+  min-height: 250px;
+  padding: 18px;
+}
+
+.zst-customer-grid article.active {
+  border-color: var(--brand-blue);
+  box-shadow: 0 0 0 3px rgba(74, 144, 217, 0.12), 0 16px 34px rgba(32, 83, 143, 0.12);
+}
+
+.zst-card-head {
+  gap: 12px;
+}
+
+.zst-avatar {
+  background: linear-gradient(135deg, var(--brand-blue), var(--tech-cyan));
+  border-radius: 8px;
+  color: #fff;
+  display: grid;
+  font-size: 22px;
+  font-weight: 900;
+  height: 52px;
+  place-items: center;
+  width: 52px;
+}
+
+.zst-card-head h3,
+.zst-video-panel h3 {
+  font-size: 20px;
+  margin: 0;
+}
+
+.zst-card-head p,
+.zst-customer-grid article > p {
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.zst-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.zst-tags span {
+  background: #edf5ff;
+  border-radius: 999px;
+  color: var(--brand-blue-deep);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 6px 10px;
+}
+
+.zst-card-action {
+  align-items: center;
+  align-self: end;
+  background: #f6fbff;
+  color: var(--brand-blue-deep);
+  display: inline-flex;
+  font-weight: 900;
+  gap: 6px;
+  justify-content: center;
+}
+
+.zst-terminal {
+  background:
+    linear-gradient(135deg, rgba(247, 251, 255, 0.96), rgba(255, 255, 255, 0.92)),
+    #fff;
+}
+
+.zst-terminal-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 190px minmax(0, 1fr) 390px;
+  min-height: calc(100vh - 190px);
+}
+
+.zst-slide-rail,
+.zst-qa-panel,
+.zst-script-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 12px;
+}
+
+.zst-upload {
+  background: #edf5ff;
+  border: 1px dashed var(--brand-blue);
+  border-radius: 8px;
+  color: var(--brand-blue-deep);
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 12px;
+  min-height: 58px;
+  overflow: hidden;
+  position: relative;
+}
+
+.zst-upload input {
+  inset: 0;
+  opacity: 0;
+  position: absolute;
+}
+
+.zst-upload.disabled {
+  background: #f5f7fa;
+  color: var(--soft);
+}
+
+.zst-slide-rail button {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  display: grid;
+  gap: 8px;
+  margin-bottom: 10px;
+  min-height: 82px;
+  padding: 10px;
+  text-align: left;
+}
+
+.zst-slide-rail button.active {
+  border-color: var(--brand-blue);
+  box-shadow: 0 0 0 3px rgba(74, 144, 217, 0.12);
+}
+
+.zst-slide-rail button span {
+  color: var(--brand-blue-deep);
+  font-weight: 900;
+}
+
+.zst-slide-rail button small {
+  color: var(--soft);
+  font-size: 12px;
+}
+
+.zst-stage {
+  display: grid;
+  gap: 14px;
+  grid-template-rows: minmax(0, 1fr) 190px;
+  min-width: 0;
+}
+
+.zst-commercial-stage {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  min-height: 0;
+}
+
+.zst-ppt-frame {
+  background: #f7fbff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: grid;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.zst-ppt-frame img {
+  height: 100%;
+  object-fit: contain;
+  width: 100%;
+}
+
+.zst-ppt-empty,
+.zst-empty {
+  align-content: center;
+  color: var(--muted);
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  min-height: 280px;
+  padding: 30px;
+  text-align: center;
+}
+
+.zst-ppt-empty h3,
+.zst-empty h3 {
+  color: var(--ink);
+  margin: 0;
+}
+
+.zst-ppt-empty p,
+.zst-empty p {
+  margin: 0;
+}
+
+.zst-ppt-controls {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(74, 144, 217, 0.18);
+  border-radius: 8px;
+  bottom: 14px;
+  box-shadow: 0 12px 28px rgba(32, 83, 143, 0.12);
+  gap: 8px;
+  left: 50%;
+  padding: 8px;
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+.zst-ppt-controls button {
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  display: inline-flex;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 12px;
+  white-space: nowrap;
+}
+
+.zst-ppt-controls .round {
+  background: linear-gradient(135deg, var(--brand-blue), var(--tech-cyan));
+  border: 0;
+  color: #fff;
+  width: 42px;
+}
+
+.zst-avatar-video {
+  background: #071523;
+  border: 1px solid rgba(74, 144, 217, 0.28);
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04), 0 18px 42px rgba(32, 83, 143, 0.16);
+  color: #fff;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.zst-avatar-screen {
+  align-items: center;
+  background:
+    radial-gradient(circle at 50% 26%, rgba(0, 184, 212, 0.32), transparent 34%),
+    linear-gradient(180deg, #102947, #071523 72%);
+  display: grid;
+  justify-items: center;
+  min-height: 0;
+  position: relative;
+}
+
+.zst-live-badge {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  font-size: 12px;
+  left: 14px;
+  padding: 6px 10px;
+  position: absolute;
+  top: 14px;
+}
+
+.zst-video-person {
+  height: 230px;
+  position: relative;
+  width: 172px;
+}
+
+.zst-video-person .head,
+.zst-video-person .body,
+.zst-video-person .mouth {
+  display: block;
+  position: absolute;
+}
+
+.zst-video-person .head {
+  background:
+    radial-gradient(circle at 35% 36%, #fff 0 4px, transparent 5px),
+    radial-gradient(circle at 65% 36%, #fff 0 4px, transparent 5px),
+    linear-gradient(180deg, #f1c9b8, #d79b8b);
+  border: 8px solid #16375b;
+  border-radius: 46% 46% 42% 42%;
+  height: 102px;
+  left: 35px;
+  top: 18px;
+  width: 102px;
+}
+
+.zst-video-person .mouth {
+  background: #8f3f49;
+  border-radius: 999px;
+  height: 4px;
+  left: 78px;
+  top: 82px;
+  width: 18px;
+  z-index: 2;
+}
+
+.zst-avatar-video.speaking .mouth {
+  animation: zst-talk 480ms ease-in-out infinite;
+}
+
+.zst-avatar-video.listening .head {
+  animation: zst-nod 1.5s ease-in-out infinite;
+}
+
+.zst-video-person .body {
+  background: linear-gradient(135deg, var(--brand-blue), #17253a 64%);
+  border-radius: 44px 44px 18px 18px;
+  bottom: 0;
+  height: 118px;
+  left: 18px;
+  width: 136px;
+}
+
+.zst-avatar-caption {
+  background: rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  justify-content: space-between;
+  padding: 12px 14px;
+}
+
+.zst-avatar-caption span {
+  color: #9bd8ff;
+}
+
+.zst-avatar-caption small {
+  color: rgba(230, 247, 255, 0.72);
+  flex-basis: 100%;
+  font-size: 12px;
+}
+
+@keyframes zst-talk {
+  0%, 100% { height: 4px; transform: translateY(0); }
+  50% { height: 13px; transform: translateY(-4px); }
+}
+
+@keyframes zst-nod {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+
+.zst-script-card header,
+.zst-qa-panel header,
+.zst-video-panel header,
+.zst-mobile-card header {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.zst-script-card h3,
+.zst-qa-panel h3,
+.zst-mobile-card h4 {
+  margin: 0;
+}
+
+.zst-script-card button {
+  align-items: center;
+  background: #edf5ff;
+  color: var(--brand-blue-deep);
+  display: inline-flex;
+  font-weight: 900;
+  gap: 6px;
+  padding: 0 12px;
+}
+
+.zst-script-card textarea {
+  flex: 1;
+  line-height: 1.7;
+  min-height: 110px;
+  padding: 12px;
+  resize: none;
+}
+
+.zst-narration-meta {
+  background: #f7fbff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  display: grid;
+  gap: 8px;
+  margin-bottom: 10px;
+  max-height: 92px;
+  overflow: auto;
+  padding: 10px;
+}
+
+.zst-narration-meta p {
+  margin: 0;
+}
+
+.zst-cue-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.zst-cue-row span {
+  background: #edf5ff;
+  border-radius: 999px;
+  color: var(--brand-blue-deep);
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+.zst-qa-panel {
+  gap: 12px;
+}
+
+.zst-qa-panel header span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.zst-chat-log {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  overflow: auto;
+}
+
+.zst-chat-msg {
+  align-items: flex-start;
+  display: flex;
+  gap: 8px;
+}
+
+.zst-chat-msg p {
+  background: #f5f8fc;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  line-height: 1.6;
+  margin: 0;
+  padding: 10px 12px;
+}
+
+.zst-chat-msg.assistant p {
+  background: #eef8ff;
+}
+
+.zst-chat-input {
+  gap: 8px;
+}
+
+.zst-chat-input input {
+  flex: 1;
+  min-width: 0;
+}
+
+.zst-chat-input button {
+  background: linear-gradient(135deg, var(--brand-blue), var(--tech-cyan));
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  height: 44px;
+  width: 44px;
+}
+
+.zst-primary.full {
+  justify-content: center;
+  width: 100%;
+}
+
+.zst-insight-row {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 160px repeat(3, minmax(0, 1fr));
+  margin-top: 18px;
+}
+
+.zst-metric,
+.zst-list-block {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+}
+
+.zst-metric span,
+.zst-list-block span {
+  color: var(--muted);
+}
+
+.zst-metric strong {
+  color: var(--brand-blue-deep);
+  font-size: 30px;
+}
+
+.zst-mobile-page {
+  display: grid;
+  padding: 24px;
+  place-items: start center;
+}
+
+.zst-phone {
+  background: #f5f7fa;
+  border: 10px solid #1a1a2e;
+  border-radius: 34px;
+  box-shadow: 0 20px 44px rgba(16, 54, 100, 0.2);
+  max-width: 430px;
+  min-height: 820px;
+  overflow: hidden;
+  padding: 14px;
+  width: 100%;
+}
+
+.zst-phone > header,
+.zst-phone > footer {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.zst-phone > header {
+  min-height: 46px;
+}
+
+.zst-phone > footer {
+  background: #fff;
+  border-radius: 16px;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 10px;
+}
+
+.zst-phone > footer button {
+  align-items: center;
+  background: #edf5ff;
+  border: 0;
+  border-radius: 12px;
+  color: var(--brand-blue-deep);
+  display: inline-flex;
+  flex: 1;
+  gap: 5px;
+  justify-content: center;
+  min-height: 44px;
+}
+
+.zst-phone > footer .primary {
+  background: linear-gradient(135deg, var(--brand-blue), var(--tech-cyan));
+  color: #fff;
+}
+
+.zst-mobile-card {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 16px;
+}
+
+.zst-mobile-card.hero {
+  background: linear-gradient(135deg, #fff, #e8f6ff);
+}
+
+.zst-mobile-card p,
+.zst-mobile-card h3 {
+  margin: 0;
+}
+
+.support-layout {
+  min-height: calc(100vh - 120px);
+}
+
+.zst-support-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 330px minmax(0, 1fr);
+}
+
+.zst-room-list {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  padding: 12px;
+}
+
+.zst-room-list button {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  display: grid;
+  gap: 6px;
+  min-height: 74px;
+  padding: 12px;
+  text-align: left;
+}
+
+.zst-room-list button.active {
+  border-color: var(--brand-blue);
+  box-shadow: 0 0 0 3px rgba(74, 144, 217, 0.12);
+}
+
+.zst-room-list span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.zst-video-panel {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+}
+
+.zst-video-panel header span {
+  background: #effaf3;
+  border-radius: 999px;
+  color: #0b8b43;
+  font-weight: 900;
+  padding: 8px 12px;
+}
+
+.zst-video-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.zst-video-grid video {
+  aspect-ratio: 16 / 10;
+  background: #10243a;
+  border-radius: 8px;
+  width: 100%;
+}
+
+.zst-support-note {
+  background: #fff8e1;
+  border: 1px solid rgba(255, 179, 0, 0.25);
+  border-radius: 8px;
+  color: #836000;
+  gap: 8px;
+  line-height: 1.5;
+  margin: 0;
+  padding: 12px;
+}
+
+.zst-billing-status {
+  align-items: center;
+  color: var(--muted);
+  display: flex;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 16px;
+}
+
+.zst-billing-status strong {
+  color: var(--brand-blue-deep);
+}
+
+.zst-plan-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.zst-plan-grid article {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+}
+
+.zst-plan-grid h3 {
+  margin: 0;
+}
+
+.zst-plan-grid article > strong {
+  color: var(--brand-blue-deep);
+  font-size: 32px;
+}
+
+.zst-plan-grid p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.zst-plan-grid article > span {
+  align-items: center;
+  color: var(--ink);
+  display: inline-flex;
+  gap: 8px;
+}
+
+.zst-toast {
+  background: #1a1a2e;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  left: 50%;
+  min-height: 42px;
+  padding: 0 18px;
+  position: fixed;
+  top: 84px;
+  transform: translateX(-50%);
+  z-index: 40;
+}
+
+.zst-toast.error {
+  background: var(--danger);
+}
+
+@media (max-width: 1180px) {
+  .zst-topbar {
+    grid-template-columns: 1fr;
+    padding: 14px;
+  }
+
+  .zst-mainnav {
+    justify-content: flex-start;
+    overflow-x: auto;
+  }
+
+  .zst-userbar {
+    justify-content: flex-start;
+  }
+
+  .zst-auth-hero,
+  .zst-terminal-grid,
+  .zst-support-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .zst-slide-rail {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .zst-upload {
+    grid-column: 1 / -1;
+  }
+
+  .zst-stage {
+    grid-template-rows: 520px 190px;
+  }
+
+  .zst-commercial-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .zst-customer-grid,
+  .zst-plan-grid,
+  .zst-auth-metrics,
+  .zst-plan-strip,
+  .zst-insight-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .zst-auth-page,
+  .zst-mobile-page {
+    padding: 12px;
+  }
+
+  .zst-workspace,
+  .zst-terminal {
+    margin: 12px;
+    padding: 14px;
+  }
+
+  .zst-auth-copy h1,
+  .zst-section-head h2,
+  .zst-terminal-top h2 {
+    font-size: 34px;
+  }
+
+  .zst-auth-copy p {
+    font-size: 16px;
+  }
+
+  .zst-section-head,
+  .zst-terminal-top,
+  .zst-billing-status {
+    display: grid;
+  }
+
+  .zst-inline-form,
+  .zst-customer-grid,
+  .zst-plan-grid,
+  .zst-auth-metrics,
+  .zst-plan-strip,
+  .zst-insight-row,
+  .zst-video-grid,
+  .zst-slide-rail {
+    grid-template-columns: 1fr;
+  }
+
+  .zst-inline-form .wide {
+    grid-column: auto;
+  }
+
+  .zst-stage {
+    grid-template-rows: auto 260px;
+  }
+
+  .zst-ppt-controls {
+    bottom: 8px;
+    left: 8px;
+    overflow-x: auto;
+    right: 8px;
+    transform: none;
+  }
+
+  .zst-phone {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    max-width: none;
+    min-height: calc(100vh - 96px);
+  }
+}

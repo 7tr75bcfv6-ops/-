@@ -75,12 +75,12 @@ class QAAgent(BaseAgent):
     async def answer(self, request: ChatRequest) -> ChatResponse:
         self.status = AgentStatus.RUNNING
         question = request.question.strip()
-        visit_session = self._ensure_visit_session(request.session_id, request.customer_id)
+        visit_session = self._ensure_visit_session(request.session_id, request.customer_id, request.tenant_id)
 
         try:
-            history = self.history(session_id=visit_session.id, limit=self.history_limit)
+            history = self.history(session_id=visit_session.id, limit=self.history_limit, tenant_id=visit_session.tenant_id)
             classification = self.classifier.classify(question)
-            references = await self._retrieve(question)
+            references = await self._retrieve(question, tenant_id=visit_session.tenant_id)
             confidence = self.confidence_evaluator.evaluate(
                 question=question,
                 classification=classification,
@@ -151,8 +151,10 @@ class QAAgent(BaseAgent):
             yield {"type": "delta", "session_id": response.session_id, "content": chunk}
         yield {"type": "done", "session_id": response.session_id, "answer": response.answer}
 
-    def history(self, session_id: str, limit: int) -> list[Chat]:
+    def history(self, session_id: str, limit: int, tenant_id: Optional[str] = None) -> list[Chat]:
         stmt = select(Chat).where(Chat.session_id == session_id).order_by(Chat.created_at.desc()).limit(limit)
+        if tenant_id:
+            stmt = stmt.where(Chat.tenant_id == tenant_id)
         return list(reversed(self.db.scalars(stmt).all()))
 
     def chunk_text(self, text: str, size: int = 40) -> list[str]:
@@ -160,9 +162,9 @@ class QAAgent(BaseAgent):
             return [text]
         return [text[index : index + size] for index in range(0, len(text), size)]
 
-    async def _retrieve(self, question: str) -> list[KnowledgeSearchResult]:
+    async def _retrieve(self, question: str, tenant_id: str = "default-tenant") -> list[KnowledgeSearchResult]:
         try:
-            return await self.rag_service.search(question, k=self.retrieval_top_k)
+            return await self.rag_service.search(question, k=self.retrieval_top_k, tenant_id=tenant_id)
         except TypeError:
             return await self.rag_service.search(question)
         except Exception as exc:
@@ -303,6 +305,7 @@ class QAAgent(BaseAgent):
             self.db.add(
                 Chat(
                     session_id=visit_session.id,
+                    tenant_id=visit_session.tenant_id,
                     customer_id=visit_session.customer_id,
                     role="user",
                     content=question,
@@ -313,6 +316,7 @@ class QAAgent(BaseAgent):
             self.db.add(
                 Chat(
                     session_id=visit_session.id,
+                    tenant_id=visit_session.tenant_id,
                     customer_id=visit_session.customer_id,
                     role="assistant",
                     content=formatted.answer,
@@ -326,20 +330,24 @@ class QAAgent(BaseAgent):
             self.db.rollback()
             self.record_event("qa_persist_failed", {"error": str(exc)})
 
-    def _ensure_visit_session(self, session_id: str, customer_id: Optional[str]) -> VisitSession:
+    def _ensure_visit_session(self, session_id: str, customer_id: Optional[str], tenant_id: Optional[str]) -> VisitSession:
         resolved_session_id = (session_id or "default").strip() or "default"
         resolved_customer_id = (customer_id or "default-customer").strip() or "default-customer"
+        resolved_tenant_id = (tenant_id or "default-tenant").strip() or "default-tenant"
 
         customer = self.db.get(Customer, resolved_customer_id)
         if not customer:
-            customer = Customer(id=resolved_customer_id, name="默认客户", company="演示客户", stage="demo")
+            customer = Customer(id=resolved_customer_id, tenant_id=resolved_tenant_id, name="默认客户", company="演示客户", stage="demo")
             self.db.add(customer)
             self.db.flush()
+        else:
+            resolved_tenant_id = customer.tenant_id
 
         visit_session = self.db.get(VisitSession, resolved_session_id)
         if not visit_session:
             visit_session = VisitSession(
                 id=resolved_session_id,
+                tenant_id=resolved_tenant_id,
                 customer_id=customer.id,
                 title="售前问答会话",
                 status="active",

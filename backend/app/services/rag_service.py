@@ -75,10 +75,10 @@ class RAGService:
             self.db.commit()
         return vector_ids
 
-    async def search(self, query: str, k: int = 5) -> List[KnowledgeSearchResult]:
+    async def search(self, query: str, k: int = 5, tenant_id: Optional[str] = None) -> List[KnowledgeSearchResult]:
         """检索相关文档。优先 Pinecone，失败或无 Key 时使用 SQLite fallback。"""
         if self.retriever is not None:
-            return await self.retriever.search(query=query, k=k)
+            return await self.retriever.search(query=query, k=k, tenant_id=tenant_id)
 
         embedding = await self.embeddings.embed_query(query)
         matches = await self.vectorstore.asimilarity_search_by_vector(embedding, k=k)
@@ -105,7 +105,7 @@ class RAGService:
             total_tokens += estimated_tokens
         return "\n\n---\n\n".join(context_parts)
 
-    async def upload(self, file: UploadFile) -> KnowledgeUploadResponse:
+    async def upload(self, file: UploadFile, tenant_id: str = "default-tenant") -> KnowledgeUploadResponse:
         """上传并索引文档文件。"""
         if self.settings is None:
             raise RuntimeError("upload requires Settings for UPLOAD_DIR")
@@ -115,6 +115,7 @@ class RAGService:
             text,
             metadata={
                 "title": filename,
+                "tenant_id": tenant_id,
                 "source_type": "upload",
                 "file_path": str(target),
             },
@@ -132,13 +133,14 @@ class RAGService:
         content: str,
         source_type: str = "manual",
         file_path: Optional[str] = None,
+        tenant_id: str = "default-tenant",
     ) -> Knowledge:
         """兼容现有知识库 API 的同步创建入口。"""
         if self.db is None:
             raise RuntimeError("create_document requires a database session")
 
         chunks = self.document_processor.split_text(content)
-        knowledge = Knowledge(title=title, content=content, source_type=source_type, file_path=file_path)
+        knowledge = Knowledge(tenant_id=tenant_id, title=title, content=content, source_type=source_type, file_path=file_path)
         self.db.add(knowledge)
         self.db.flush()
         for index, chunk in enumerate(chunks):
@@ -165,6 +167,7 @@ class RAGService:
             return None
 
         knowledge = Knowledge(
+            tenant_id=str(metadata.get("tenant_id") or "default-tenant"),
             title=str(metadata.get("title") or "未命名知识"),
             content=content,
             source_type=str(metadata.get("source_type") or "manual"),
@@ -191,6 +194,7 @@ class RAGService:
         return {
             **metadata,
             "knowledge_id": knowledge.id if knowledge else metadata.get("knowledge_id", ""),
+            "tenant_id": knowledge.tenant_id if knowledge else metadata.get("tenant_id", "default-tenant"),
             "title": knowledge.title if knowledge else metadata.get("title", "未命名知识"),
             "chunk_index": index,
         }

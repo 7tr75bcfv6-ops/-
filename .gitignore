@@ -11,6 +11,10 @@ data/*.db
 backend/data/*.db
 data/uploads/*
 data/cache/*
+data/media/*
+data/backups/*
+backend/data/media/*
+backend/data/backups/*
 certs/*
 !data/uploads/.gitkeep
 !data/cache/.gitkeep

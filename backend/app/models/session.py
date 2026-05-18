@@ -18,6 +18,8 @@ class Session(Base):
 
     __tablename__ = "sessions"
 
+    tenant_id: Mapped[str] = mapped_column(String(36), default="default-tenant", index=True, nullable=False)
+    owner_id: Mapped[Optional[str]] = mapped_column(String(36), index=True, nullable=True)
     customer_id: Mapped[str] = mapped_column(String(36), ForeignKey("customers.id"), index=True, nullable=False)
     title: Mapped[str] = mapped_column(String(160), default="客户拜访会话", nullable=False)
     status: Mapped[str] = mapped_column(String(32), default="active", index=True, nullable=False)
@@ -52,6 +54,7 @@ class AnalyticsReport(Base):
 
     __tablename__ = "analytics_reports"
 
+    tenant_id: Mapped[str] = mapped_column(String(36), default="default-tenant", index=True, nullable=False)
     session_id: Mapped[str] = mapped_column(String(36), ForeignKey("sessions.id"), index=True, nullable=False)
     customer_id: Mapped[str] = mapped_column(String(36), ForeignKey("customers.id"), index=True, nullable=False)
     report_type: Mapped[str] = mapped_column(String(40), default="visit_insight", nullable=False)
@@ -72,6 +75,17 @@ class PresentationStartRequest(BaseModel):
     start_slide: int = Field(default=1, ge=1)
 
 
+class SessionCreate(BaseModel):
+    customer_id: str
+    title: str = Field(default="客户拜访会话", max_length=160)
+    visit_type: str = Field(default="onsite", max_length=40)
+    location: Optional[str] = Field(default=None, max_length=160)
+
+
+class SessionEndRequest(BaseModel):
+    extra_notes: str = Field(default="", max_length=6000)
+
+
 class AnalyticsResponse(BaseModel):
     total_messages: int
     total_knowledge_documents: int
@@ -81,7 +95,9 @@ class AnalyticsResponse(BaseModel):
 
 class SessionRead(ORMModel, BaseModel):
     id: str
+    tenant_id: str
     customer_id: str
+    owner_id: Optional[str]
     title: str
     status: str
     visit_type: str
@@ -89,4 +105,3 @@ class SessionRead(ORMModel, BaseModel):
     end_time: Optional[datetime]
     location: Optional[str]
     summary: Optional[str]
-
